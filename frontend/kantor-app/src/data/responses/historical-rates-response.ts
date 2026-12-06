@@ -7,5 +7,4 @@ type HistoricalRate = {
   ask: number;
 };
 
-export type HistoricalRatesResponse = Tagged<"historical-rates-response"> &
-  HistoricalRate[];
+export type HistoricalRatesResponse = Tagged<"historical-rates-response"> & HistoricalRate[];

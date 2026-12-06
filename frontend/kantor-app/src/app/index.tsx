@@ -1,4 +1,3 @@
-import { Tagged } from "@/helpers/tagged";
 import { View } from "react-native";
 
 export default function Index() {

@@ -1,6 +1,4 @@
 import { Tagged } from "@/helpers/tagged";
+import { ExchangeRequest } from "./shared/exchange-request";
 
-export type BuyRequest = Tagged<"buy-request"> & {
-  currency: string; //z tego też
-  amount: number;
-};
+export type BuyRequest = Tagged<"buy-request"> & ExchangeRequest
