@@ -6,5 +6,5 @@ type MatchProps<T> = {
 };
 
 export default function Match<T>(props: MatchProps<T>): ReactNode {
-    return <>{props.when && props.children}</>;
+    return <>{Boolean(props.when) && props.children}</>;
 }

@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export const EnvironmentContext = createContext<'mock' | 'api'>('api')
+export const EnvironmentContext = createContext<'mock' | 'api'>('mock')
 
 export default function useEnv() {
     const env = useContext(EnvironmentContext)

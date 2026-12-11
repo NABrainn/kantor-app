@@ -1,7 +1,7 @@
-import { Tagged } from "@/helpers/tagged";
+import { NbpCurrencyCode } from "@/data/enums/currency-code";
 
-export type ArchiveRatesRequest = Tagged<"archive-rates-request"> & {
-  code: string; //to będzie typ raczej
+export type ArchiveRatesRequest = {
+  code: NbpCurrencyCode;
   from: Date;
   to: Date;
 };

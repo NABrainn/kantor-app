@@ -1,13 +1,13 @@
-import { Tagged } from "@/helpers/tagged";
+import { NbpCurrencyCode } from "@/data/enums/currency-code";
 
-type Rate = {
-  code: string;
+export type Rate = {
+  code: NbpCurrencyCode;
   currency: string;
   bid: number;
   ask: number;
 };
 
-export type RateTableResponse = Tagged<"rate-table-response"> & {
+export type RateTableResponse = {
   tableNo: string;
   tradingDate: Date;
   effectiveDate: Date;

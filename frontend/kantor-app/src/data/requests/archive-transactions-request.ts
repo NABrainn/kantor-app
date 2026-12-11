@@ -1,5 +1,3 @@
-import { Tagged } from "@/helpers/tagged";
-
-export type ArchiveTransactionsRequest = Tagged<"archive-transactions-request"> & {
+export type ArchiveTransactionsRequest = {
     limit: number
 }
