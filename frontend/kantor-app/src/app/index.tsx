@@ -385,6 +385,7 @@ const styles = StyleSheet.create({
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
+        gap: tokens.spacing.xxl
     },
     walletSeparator: {
         width: tokens.width.full,
