@@ -1,6 +1,4 @@
-import { Tagged } from "@/helpers/tagged";
-
-export type AuthTokensResponse = Tagged<"auth-tokens-response"> & {
+export type AuthTokensResponse = {
   accessToken: string;
   tokenType: string;
   expiresIn: number;

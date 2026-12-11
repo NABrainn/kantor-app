@@ -1,4 +1,4 @@
-const configuredDelay = Number(process.env.MOCK_DELAY ?? 500);
+const configuredDelay = Number(process.env.EXPO_PUBLIC_MOCK_DELAY ?? 500);
 
 export const mockDelay = Number.isFinite(configuredDelay) && configuredDelay >= 0
   ? configuredDelay

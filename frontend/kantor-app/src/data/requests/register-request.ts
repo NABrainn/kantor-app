@@ -1,6 +1,4 @@
-import { Tagged } from "@/helpers/tagged";
-
-export type RegisterRequest = Tagged<"register-request"> & {
+export type RegisterRequest = {
   email: string;
   password: string;
 };

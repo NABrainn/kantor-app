@@ -1,3 +1,1 @@
-import { Tagged } from "@/helpers/tagged";
-
-export type RateType = Tagged<"BID"> | Tagged<"ASK">;
+export type RateType = "bid" | "ask";

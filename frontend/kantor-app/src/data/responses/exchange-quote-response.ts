@@ -1,10 +1,10 @@
-import { Tagged } from "@/helpers/tagged";
+import { NbpTableCCurrencyCode } from "@/data/enums/currency-code";
 import { RateType } from "../enums/rate-type";
 import { TransactionType } from "../enums/transaction-type";
 
-export type ExchangeQuoteResponse = Tagged<"exchange-quote-response"> & {
+export type ExchangeQuoteResponse = {
   type: TransactionType;
-  currency: string;
+  currency: NbpTableCCurrencyCode;
   amount: number;
   rate: number;
   rateType: RateType;

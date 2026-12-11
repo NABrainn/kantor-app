@@ -1,3 +1,1 @@
-import { Tagged } from "@/helpers/tagged";
-
-export type WalletRequest = Tagged<"wallet-request">;
+export type WalletRequest = Record<string, never>;

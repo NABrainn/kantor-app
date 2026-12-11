@@ -1,4 +1,6 @@
+import { NbpCurrencyCode } from "@/data/enums/currency-code"
+
 export type ExchangeRequest = {
-    currency: string
+    currency: NbpCurrencyCode
     amount: number
 }

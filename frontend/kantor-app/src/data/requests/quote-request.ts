@@ -1,7 +1,7 @@
-import { Tagged } from "@/helpers/tagged";
+import { NbpCurrencyCode } from "@/data/enums/currency-code";
 
-export type QuoteRequest = Tagged<"quote-request"> & {
+export type QuoteRequest = {
   type: string; //zrobimy z tego typ
-  currency: string; //z tego też
+  currency: NbpCurrencyCode;
   amount: number;
 };
