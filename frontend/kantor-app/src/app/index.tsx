@@ -219,7 +219,7 @@ export default function Index() {
 
     const {
         data: ratesData,
-        isLoading: isRatesLoading,
+        isFetching: isRatesFetching,
         error: ratesError,
         refetch: ratesRefetch
     } = useQuery({
@@ -242,7 +242,7 @@ export default function Index() {
         }))
     }
 
-    const WalletsLoading = () => (
+    const walletsLoading = (
         <>
             <Wallet
                 title="Wczytuję saldo aktualne..."
@@ -251,14 +251,14 @@ export default function Index() {
 
             />
             <View style={[styles.walletSeparator]}>
-                <Text >Wczytuję twoje kursy...</Text>
+                <Title text="Twoje kursy" />
             </View>
             <FlatList
                 contentContainerStyle={styles.list}
                 keyExtractor={(_, index) => String(index)}
                 horizontal={true}
                 showsHorizontalScrollIndicator={false}
-                data={[1, 2, 3]}
+                data={[1, 2, 3, 4]}
                 renderItem={() => (
                     <Wallet
                         title="Wczytuję saldo aktualne..."
@@ -270,7 +270,7 @@ export default function Index() {
         </>
     )
 
-    const WalletsError = () => (
+    const walletsError = (
         <>
             <Wallet
                 title="Wystąpił błąd podczas wczytywania salda"
@@ -294,7 +294,7 @@ export default function Index() {
         </>
     )
 
-    const WalletsData = () => (
+    const walletsData = (
         <Show
             when={filled(walletData?.balances.length)}
             fallback={() => (
@@ -308,7 +308,7 @@ export default function Index() {
             <Wallet
                 title={'Saldo aktualne'}
                 isLoading={false}
-                error={walletError}
+                error={null}
                 balance={mainBalance}
                 actions={{
                     kind: 'primary',
@@ -327,7 +327,6 @@ export default function Index() {
                 renderItem={(item) => (
                     <Wallet
                         title={item.item.currency}
-                        key={item.index}
                         isLoading={false}
                         error={null}
                         balance={item.item}
@@ -345,23 +344,6 @@ export default function Index() {
         </Show>
     )
 
-    const ratesTable = (
-        <Show
-            when={filled(ratesData?.rates.length)}
-            fallback={() => (
-                <View>
-                    <Text>
-                        Tabela jest pusta
-                    </Text>
-                </View>
-            )}
-        >
-            <RateTable
-                data={ratesData?.rates ?? []}
-            />
-        </Show>
-    )
-
     return (
         <SafeAreaView style={[styles.wrapper]}>
             <ScrollView
@@ -370,17 +352,24 @@ export default function Index() {
                 ]}
             >
                 <Switch>
-                    <Match when={isWalletLoading}>
-                        <WalletsLoading />
+                    <Match when={!walletData && isWalletLoading}>
+                        {walletsLoading}
                     </Match>
-                    <Match when={walletError}>
-                        <WalletsError />
+                    <Match when={!walletData && walletError}>
+                        {walletsError}
                     </Match>
                     <Match when={walletData}>
-                        <WalletsData />
+                        {walletsData}
                     </Match>
                 </Switch>
-                {ratesTable}
+                <View style={styles.ratesSection}>
+                    <RateTable
+                        data={ratesData?.rates}
+                        isLoading={isRatesFetching}
+                        error={ratesError}
+                        onRetry={ratesRefetch}
+                    />
+                </View>
             </ScrollView>
         </SafeAreaView>
     )
@@ -399,6 +388,10 @@ const styles = StyleSheet.create({
     },
     walletSeparator: {
         width: tokens.width.full,
+    },
+    ratesSection: {
+        width: tokens.width.full,
+        marginTop: tokens.spacing.xxl,
     },
     list: {
         gap: tokens.spacing.xl,

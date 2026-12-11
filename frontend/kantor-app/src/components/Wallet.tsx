@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native"
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native"
 import { tokens } from "@/helpers/tokens"
 import { formatAmount } from "@/helpers/format-amount"
 import { Balance } from "@/data/responses/shared/wallet"
@@ -7,7 +7,6 @@ import Match from "./Match"
 import { Tagged } from "@/data/tagged"
 import Button from "./Button"
 import { Remote } from "@/data/remote-data"
-import Modal from "./Modal"
 
 type Primary = Tagged<'primary'> & {
     onTopUp: () => Promise<void>
@@ -31,10 +30,14 @@ export default function Wallet({
     balance,
     actions
 }: WalletProps) {
+    const { fontScale } = useWindowDimensions()
+    const textHeight = Math.ceil(20 * fontScale)
+    const cardSize = { minHeight: Math.max(100, 3 * textHeight + 40) }
+
     if (isLoading) {
         return (
-            <View style={[styles.wrapper]}>
-                <Text style={[styles.title]}>Wczytuję saldo aktualne...</Text>
+            <View style={[styles.wrapper, cardSize]}>
+                <Text accessibilityLiveRegion="polite" style={[styles.title]}>Wczytuję saldo...</Text>
                 <View style={[styles.amount]}>
                     <Text>Chwilę to potrwa</Text>
                 </View>
@@ -43,7 +46,7 @@ export default function Wallet({
     }
     if (Boolean(error)) {
         return (
-            <View style={[styles.wrapper]}>
+            <View style={[styles.wrapper, cardSize]}>
                 <Text style={[styles.title]}>{ title}</Text>
                 <View style={[styles.amount]}>
                     <Text>Coś poszło nie tak.</Text>
@@ -55,7 +58,7 @@ export default function Wallet({
         return null
     }
     return (
-        <View style={[styles.wrapper]}>
+        <View style={[styles.wrapper, cardSize]}>
             <View>
                 <Text style={[styles.title]}>{title}</Text>
                 <Text style={[styles.amount]}>{formatAmount(balance.amount ?? 0, balance.currency ?? 'PLN')}</Text>
@@ -91,7 +94,6 @@ const styles = StyleSheet.create({
         width: 150,
         borderRadius: tokens.radius.lg,
         padding: tokens.spacing.lg,
-        minHeight: 80,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: tokens.color.placeholder.gray,

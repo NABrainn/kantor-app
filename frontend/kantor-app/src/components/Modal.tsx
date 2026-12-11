@@ -1,4 +1,3 @@
-import { SafeAreaView } from "react-native-safe-area-context"
 import { Modal as RNModal, StyleSheet, View } from "react-native"
 import { ReactNode } from "react"
 import Button from "./Button"
@@ -13,23 +12,22 @@ type ModalProps = {
 
 export default function Modal({ isVisible, children, requestClose }: ModalProps) {
     return (
-        <SafeAreaView>
-            <RNModal
-                animationType="slide"
-                transparent={true}
-                visible={isVisible}
-                backdropColor={tokens.color.placeholder.black}
-            >
-                <View style={[styles.wrapper]}>
-                    <View style={[styles.modal]}>
-                        <View style={[styles.actions]}>
-                            <Crossmark onPress={() => requestClose()}/>
-                        </View>
-                        {children}
+        <RNModal
+            animationType="slide"
+            transparent={true}
+            visible={isVisible}
+            onRequestClose={requestClose}
+            backdropColor={tokens.color.placeholder.black}
+        >
+            <View style={[styles.wrapper]}>
+                <View style={[styles.modal]}>
+                    <View style={[styles.actions]}>
+                        <Crossmark onPress={requestClose} />
                     </View>
+                    {children}
                 </View>
-            </RNModal>
-        </SafeAreaView>
+            </View>
+        </RNModal>
     )
 }
 

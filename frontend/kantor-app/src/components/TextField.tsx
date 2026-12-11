@@ -11,9 +11,10 @@ type TextFieldProps = {
     onChange: (text: string) => void,
     keyboardType: KeyboardTypeOptions | undefined
     inputStyle?: StyleProp<TextStyle>
+    editable?: boolean
 }
 
-export default function TextField({ onChange, value, label, placeholder, keyboardType, inputStyle }: TextFieldProps) {
+export default function TextField({ onChange, value, label, placeholder, keyboardType, inputStyle, editable }: TextFieldProps) {
     const textInputRef = useRef<ComponentRef<typeof TextInput>>(null)
     return (
         <View style={styles.wrapper}>
@@ -24,6 +25,7 @@ export default function TextField({ onChange, value, label, placeholder, keyboar
             </Show>
             <TextInput
                 keyboardType={keyboardType}
+                editable={editable}
                 ref={textInputRef}
                 placeholder={placeholder}
                 style={[styles.textInput, inputStyle]}
